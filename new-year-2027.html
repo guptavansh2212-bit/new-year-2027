@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027</title>
+    <link rel="Stylesheet" href="style.css">
+</head>
+<body>
+    <div class="firework f1"></div>
+    <div class="firework f2"></div>
+    <div class="firework f3"></div>
+    <h1> Happy New Year</h1>
+    <div class="year" aria-label="2027">
+        <span>2</span>
+        <div class="clock">
+        <div class="hand second"></div>
+        <div class="hand minute"></div>
+        <div class="hand hour"></div>
+        <div class="dot"></div>
+        </div>
+        <span>2</span>
+        <span>7</span>
+    </div>
+<script>
+  const now = new Date();
+  const s = now.getSeconds();
+  const m = now.getMinutes() * 60 + s;
+  const h = (now.getHours() % 12) * 3600 + m;
+
+  document.querySelector('.second').style.animationDelay = -s + 's';
+  document.querySelector('.minute').style.animationDelay = -m + 's';
+  document.querySelector('.hour').style.animationDelay = -h + 's';
+</script>    
+</body>
+</html>

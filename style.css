@@ -1,6 +1,186 @@
-h1 {
-    color:aqua;
-}
+@import url('https://fonts.googleapis.com/css2?family=Allura&display=swap');
+
 body{
-    background-color: red;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-content: center;
+  background: rgb(11,16,48);
+  color:rgb(255,215,0);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+h1{
+    font-family: 'Allura', cursive;
+    font-weight: normal;
+    font-size: 10vw;
+    margin: 0;
+}
+
+.year{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.08em;
+    font-family: 'Playfair Display', serif;
+    font-size: 22vw;
+    font-weight: bold;
+}
+
+.clock{
+    position: relative;
+    width: 0.62em;
+    height: 0.62em;
+    border: 0.07em solid rgb(255,215,0);
+    border-radius:50%
+}
+
+.clock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -1deg, white 0deg 2deg, transparent 2deg 30deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 80%, black 81%);
+  mask: radial-gradient(closest-side, transparent 80%, black 81%);
+}
+
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  border-radius: 1em;
+  animation: rotate linear infinite;
+}
+
+.hour {
+  width: 0.04em;
+  height: 25%;
+  margin-left: -0.02em;
+  background: rgb(255,255,255);
+  animation-duration: 43200s;
+}
+
+.minute {
+  width: 0.025em;
+  height: 36%;
+  margin-left: -0.0125em;
+  background: rgb(0,228,255);
+  animation-duration: 3600s;
+}
+
+.second {
+  width: 0.012em;
+  height: 44%;
+  margin-left: -0.006em;
+  background: rgb(255,59,59);
+  animation-duration: 60s;
+  animation-timing-function: steps(60);
+}
+
+.dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.07em;
+  height: 0.07em;
+  background: rgb(255,59,59);;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- Animation (positive degrees = clockwise) ---------- */
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.firework{
+      position: fixed;
+      bottom: 0;
+}
+
+.firework::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 50px;
+  background: linear-gradient(white, orange, transparent);
+  animation: rocket 2s ease-out infinite;
+  animation-delay: inherit;
+  opacity: 0;
+}
+
+/* the colourful burst at the top */
+.firework::after {
+  content: "";
+  position: absolute;
+  top: -75vh;
+  width: 8px;
+  height: 8px;
+  border-radius: 75%;
+  animation: burst 2s ease-out infinite;
+  animation-delay: inherit;
+  opacity: 0;
+}
+
+.f1 { left: 10%; }
+.f2 { left: 88%; animation-delay: 0.6s; }
+.f3 { left: 22%; animation-delay: 1.2s; }
+
+@keyframes rocket {
+  0%        { opacity: 1; transform: translateY(0); }
+  45%       { opacity: 1; transform: translateY(-75vh); }
+  46%, 100% { opacity: 0; transform: translateY(-75vh); }
+}
+
+@keyframes burst {
+  0%, 45% {
+    opacity: 0;
+    box-shadow: 0 0 red, 0 0 gold, 0 0 cyan, 0 0 hotpink,
+                0 0 lime, 0 0 orange, 0 0 violet, 0 0 white;
+  }
+  46% { opacity: 1; }
+  100% {
+    opacity: 0;
+    box-shadow: 0 -100px red, 70px -70px gold, 100px 0 cyan, 70px 70px hotpink,
+                0 100px lime, -70px 70px orange, -100px 0 violet, -70px -70px white;
+  }
+}
+
+/* ---------- Twinkling stars ---------- */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  z-index: -1;                 /* keeps stars behind the text */
+  animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+body::before {
+  box-shadow: 8vw 12vh white, 23vw 6vh white, 37vw 18vh white,
+              52vw 8vh white, 68vw 15vh white, 91vw 9vh white,
+              5vw 55vh white, 18vw 82vh white, 44vw 91vh white,
+              73vw 85vh white, 95vw 62vh white, 82vw 40vh white;
+}
+
+body::after {
+  animation-delay: 1s;         /* twinkles at a different time */
+  box-shadow: 15vw 30vh white, 31vw 88vh white, 46vw 4vh white,
+              59vw 93vh white, 77vw 5vh white, 88vw 78vh white,
+              3vw 33vh white, 12vw 68vh white, 63vw 82vh white,
+              97vw 24vh white, 85vw 93vh white, 28vw 22vh white;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.1; }
+  to   { opacity: 1; }
 }
